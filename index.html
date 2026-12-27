@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>BLACKWOOD BARBER — Мужская парикмахерская</title>
+
+  <meta name="description" content="BLACKWOOD BARBER — пространство мужского стиля. Стрижки, оформление бороды и индивидуальный подход.">
+
+  <style>
+
+    * {
+
+      margin: 0;
+
+      padding: 0;
+
+      box-sizing: border-box;
+
+    }
+
+    html {
+
+      scroll-behavior: smooth;
+
+    }
+
+    body {
+
+      background: #10100f;
+
+      color: #f3eee5;
+
+      font-family: Arial, sans-serif;
+
+      line-height: 1.6;
+
+    }
+
+    a {
+
+      color: inherit;
+
+      text-decoration: none;
+
+    }
+
+    .container {
+
+      width: min(1120px, 90%);
+
+      margin: auto;
+
+    }
+
+    header {
+
+      border-bottom: 1px solid #292720;
+
+      padding: 22px 0;
+
+      position: sticky;
+
+      top: 0;
+
+      background: #10100f;
+
+      z-index: 10;
+
+    }
+
+    .nav {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      gap: 20px;
+
+    }
+
+    .logo {
+
+      font-size: 23px;
+
+      font-weight: bold;
+
+      letter-spacing: 3px;
+
+    }
+
+    .logo span,
+
+    .gold {
+
+      color: #c5a15b;
+
+    }
+
+    nav {
+
+      display: flex;
+
+      gap: 25px;
+
+      color: #c8c1b5;
+
+      font-size: 14px;
+
+    }
+
+    nav a:hover {
+
+      color: #c5a15b;
+
+    }
+
+    .hero {
+
+      min-height: 650px;
+
+      display: flex;
+
+      align-items: center;
+
+      background:
+
+        linear-gradient(90deg, rgba(16,16,15,.98), rgba(16,16,15,.55)),
+
+        url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1800&q=85")
+
+        center/cover;
+
+    }
+
+    .hero-content {
+
+      max-width: 700px;
+
+      padding: 100px 0;
+
+    }
+
+    .eyebrow {
+
+      color: #c5a15b;
+
+      letter-spacing: 4px;
+
+      text-transform: uppercase;
+
+      font-size: 12px;
+
+      margin-bottom: 20px;
+
+    }
+
+    h1 {
+
+      font-size: clamp(42px, 7vw, 78px);
+
+      line-height: 1.08;
+
+      margin-bottom: 25px;
+
+      letter-spacing: 2px;
+
+    }
+
+    .hero p {
+
+      color: #c8c1b5;
+
+      max-width: 520px;
+
+      margin-bottom: 35px;
+
+      font-size: 17px;
+
+    }
+
+    .button {
+
+      display: inline-block;
+
+      padding: 14px 28px;
+
+      background: #c5a15b;
+
+      color: #11100e;
+
+      font-weight: bold;
+
+      transition: .2s;
+
+    }
+
+    .button:hover {
+
+      background: #e0bd79;
+
+      transform: translateY(-2px);
+
+    }
+
+    section {
+
+      padding: 90px 0;
+
+    }
+
+    .section-title {
+
+      font-size: clamp(30px, 4vw, 44px);
+
+      margin-bottom: 15px;
+
+    }
+
+    .section-description {
+
+      color: #aaa397;
+
+      max-width: 600px;
+
+      margin-bottom: 40px;
+
+    }
+
+    .about-grid {
+
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 55px;
+
+      align-items: center;
+
+    }
+
+    .about-image {
+
+      width: 100%;
+
+      height: 390px;
+
+      object-fit: cover;
+
+    }
+
+    .about-text p {
+
+      color: #bcb5a9;
+
+      margin-top: 18px;
+
+    }
+
+    .services {
+
+      background: #171715;
+
+    }
+
+    .service-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(3, 1fr);
+
+      gap: 20px;
+
+    }
+
+    .service-card {
+
+      border: 1px solid #39352c;
+
+      padding: 28px;
+
+      background: #11110f;
+
+    }
+
+    .service-card h3 {
+
+      font-size: 20px;
+
+      margin-bottom: 12px;
+
+    }
+
+    .service-card p {
+
+      color: #aaa397;
+
+      font-size: 14px;
+
+      min-height: 55px;
+
+    }
+
+    .price {
+
+      color: #c5a15b;
+
+      font-size: 23px;
+
+      margin-top: 20px;
+
+      font-weight: bold;
+
+    }
+
+    .masters {
+
+      display: grid;
+
+      grid-template-columns: repeat(3, 1fr);
+
+      gap: 22px;
+
+    }
+
+    .master-card {
+
+      background: #171715;
+
+      border: 1px solid #302d26;
+
+    }
+
+    .master-card img {
+
+      width: 100%;
+
+      height: 300px;
+
+      object-fit: cover;
+
+      display: block;
+
+    }
+
+    .master-info {
+
+      padding: 20px;
+
+    }
+
+    .master-info p {
+
+      color: #aaa397;
+
+      font-size: 14px;
+
+    }
+
+    .gallery {
+        display: grid;
+
+      grid-template-columns: repeat(3, 1fr);
+
+      gap: 15px;
+
+    }
+
+    .gallery img {
+
+      width: 100%;
+
+      height: 250px;
+
+      object-fit: cover;
+
+    }
+
+    .booking {
+
+      background: #171715;
+
+      text-align: center;
+
+    }
+
+    .booking p {
+
+      color: #aaa397;
+
+      margin: 15px auto 30px;
+
+      max-width: 550px;
+
+    }
+
+    footer {
+
+      border-top: 1px solid #302d26;
+
+      padding: 30px 0;
+
+      color: #aaa397;
+
+      text-align: center;
+
+      font-size: 13px;
+
+    }
+
+    @media (max-width: 750px) {
+
+      .nav {
+
+        flex-direction: column;
+
+      }
+
+      nav {
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 14px;
+
+      }
+
+      .hero {
+
+        min-height: 550px;
+
+      }
+
+      .about-grid,
+
+      .service-grid,
+
+      .masters,
+
+      .gallery {
+
+        grid-template-columns: 1fr;
+
+      }
+
+      .about-image {
+
+        height: 280px;
+
+      }
+
+      .gallery img {
+
+        height: 260px;
+
+      }
+
+      section {
+
+        padding: 65px 0;
+
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="container nav">
+
+    <a class="logo" href="#home">BLACKWOOD<span>.</span></a>
+
+    <nav>
+
+      <a href="#about">О нас</a>
+
+      <a href="#services">Услуги</a>
+
+      <a href="#masters">Мастера</a>
+
+      <a href="#gallery">Галерея</a>
+
+      <a href="#contacts">Контакты</a>
+
+    </nav>
+
+  </div>
+
+</header>
+
+<main>
+
+  <section class="hero" id="home">
+
+    <div class="container hero-content">
+
+      <div class="eyebrow">Barber shop · Since 2020</div>
+
+      <h1>СТИЛЬ<br>В ДЕТАЛЯХ.</h1>
+
+      <p>Место, где классические традиции барберинга встречаются с современным мужским стилем.</p>
+
+      <a class="button" href="#contacts">ЗАПИСАТЬСЯ</a>
+
+    </div>
+
+  </section>
+
+  <section id="about">
+
+    <div class="container about-grid">
+
+      <div class="about-text">
+
+        <div class="eyebrow">Наша философия</div>
+
+        <h2 class="section-title">Больше, чем просто стрижка</h2>
+
+        <p>BLACKWOOD — пространство для мужчин, которые ценят качество, внимание к деталям и индивидуальный подход.</p>
+
+        <p>Мы создаём образ, который подчёркивает характер и остаётся актуальным каждый день.</p>
+
+      </div>
+
+      <img class="about-image"
+
+        src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=1000&q=85"
+
+        alt="Интерьер барбершопа">
+
+    </div>
+
+  </section>
+
+  <section class="services" id="services">
+
+    <div class="container">
+
+      <div class="eyebrow">Что мы предлагаем</div>
+
+      <h2 class="section-title">Наши услуги</h2>
+
+      <p class="section-description">Профессиональный уход и внимание к каждой детали.</p>
+
+      <div class="service-grid">
+
+        <div class="service-card">
+
+          <h3>Мужская стрижка</h3>
+
+          <p>Индивидуальный подбор формы и аккуратное исполнение.</p>
+
+          <div class="price">1 800 ₽</div>
+
+        </div>
+
+        <div class="service-card">
+
+          <h3>Оформление бороды</h3>
+
+          <p>Форма, контуры и уход с учётом особенностей лица.</p>
+
+          <div class="price">1 000 ₽</div>
+
+        </div>
+
+        <div class="service-card">
+
+          <h3>Комплекс</h3>
+
+          <p>Стрижка и оформление бороды в одном посещении.</p>
+
+          <div class="price">2 500 ₽</div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="masters">
+
+    <div class="container">
+
+      <div class="eyebrow">Команда</div>
+
+      <h2 class="section-title">Наши мастера</h2>
+
+      <p class="section-description">Каждый мастер — свой взгляд на мужской стиль.</p>
+
+      <div class="masters">
+
+        <div class="master-card">
+
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=85" alt="Портрет мастера">
+
+          <div class="master-info">
+
+            <h3>Александр</h3>
+
+            <p>Ведущий барбер</p>
+
+          </div>
+
+        </div>
+
+        <div class="master-card">
+
+          <img src="https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=700&q=85">
+
+          <div class="master-info">
+
+            <h3>Максим</h3>
+
+            <p>Барбер</p>
+
+          </div>
+
+        </div>
+
+        <div class="master-card">
+
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=700&q=85" alt="Портрет мастера">
+
+          <div class="master-info">
+
+            <h3>Даниил</h3>
+
+            <p>Барбер</p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="gallery">
+
+    <div class="container">
+
+      <div class="eyebrow">Атмосфера</div>
+
+      <h2 class="section-title">Пространство BLACKWOOD</h2>
+
+      <p class="section-description">Детали интерьера и атмосфера нашего пространства.</p>
+
+      <div class="gallery">
+
+        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=700&q=85" alt="Интерьер">
+
+        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=700&q=85" alt="Работа барбера">
+
+        <img src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?auto=format&fit=crop&w=700&q=85" alt="Барбер">
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="booking" id="contacts">
+
+    <div class="container">
+
+      <div class="eyebrow">Твой следующий образ</div>
+
+      <h2 class="section-title">Готов к переменам?</h2>
+
+      <p>Свяжись с нами, чтобы обсудить удобное время для записи.</p>
+
+     <a class="button" href="mailto:novadigital.studio@yandex.com?subject=Заявка%20на%20создание%20сайта">НАПИСАТЬ НАМ</a>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+
+  <div class="container">
+
+    <p>BLACKWOOD BARBER · Демонстрационный проект NOVA DIGITAL</p>
+
+    <p>© 2026 · Все права защищены</p>
+
+  </div>
+
+</footer>
+
+</body>
+
+</html>
